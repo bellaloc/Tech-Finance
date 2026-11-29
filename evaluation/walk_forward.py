@@ -14,9 +14,10 @@ def _linear(history):
 
 def walk_forward(rows, windows=(3, 5, 10)):
     """Select regression window on validation only; compare on untouched test."""
-    windows = tuple(sorted(set(windows)))
+    windows = tuple(windows)
     if not windows or any(type(w) is not int or w < 2 for w in windows):
         raise ValueError("Windows must be integers >= 2")
+    windows = tuple(sorted(set(windows)))
     prices = [p for _, p in rows]
     if any(not math.isfinite(p) or p <= 0 for p in prices):
         raise ValueError("Prices must be positive and finite")

@@ -33,7 +33,7 @@ For a separate 60/20/20 chronological train/validation/test evaluation, use the 
 python -c "from evaluation.backtest import load_prices; from evaluation.walk_forward import walk_forward; print(walk_forward(load_prices('../historical_prices.csv')))"
 ```
 
-This is an offline benchmark, not yet integrated into the dashboard. Synthetic tests verify mechanics, not market predictive ability. Do not tune against the final test or interpret price error as trading profitability.
+The dashboard also displays this independent benchmark using the bundled synthetic observations, including split counts, validation-selected window and final-test MAE/RMSE. The moving-average selector does not change the independent benchmark. Synthetic tests verify mechanics, not market predictive ability. Do not tune against the final test or interpret price error as trading profitability.
 
 ## Deployment and limitations
 

@@ -14,6 +14,11 @@
 <noscript>Enable JavaScript for the interactive chart; all results are available below.</noscript></section>
 <section><h2>Forecast errors (price units)</h2><div class="scroll"><table><thead><tr><th scope="col">Baseline</th><th scope="col">MAE</th><th scope="col">RMSE</th></tr></thead><tbody>{% for model, scores in result.metrics.items() %}<tr><th scope="row">{{ model.replace('_',' ') }}</th><td>{{ '%.3f'|format(scores.mae) }}</td><td>{{ '%.3f'|format(scores.rmse) }}</td></tr>{% endfor %}</tbody></table></div></section>
 <section><h2>Holdout observations</h2><div class="scroll"><table><thead><tr><th scope="col">Date</th><th scope="col">Actual</th><th scope="col">Previous price</th><th scope="col">Moving average</th></tr></thead><tbody>{% for row in result.predictions %}<tr><th scope="row">{{ row.date }}</th><td>{{ '%.2f'|format(row.actual) }}</td><td>{{ '%.2f'|format(row.persistence) }}</td><td>{{ '%.2f'|format(row.moving_average) }}</td></tr>{% endfor %}</tbody></table></div></section>
+{% if benchmark %}
+<section><h2>Independent regression benchmark (synthetic)</h2><p>{{ benchmark.train_count }} initial observations, {{ benchmark.validation_count }} validation observations and {{ benchmark.test_count }} final test observations. Window {{ benchmark.window }} selected using validation MAE only; all three models share the final test dates. This benchmark is independent of the selector above.</p>
+<div class="scroll"><table><caption>Final test errors in price units</caption><thead><tr><th scope="col">Model</th><th scope="col">MAE</th><th scope="col">RMSE</th></tr></thead><tbody>{% for model, scores in benchmark.metrics.items() %}<tr><th scope="row">{{ model.replace('_',' ') }}</th><td>{{ '%.3f'|format(scores.mae) }}</td><td>{{ '%.3f'|format(scores.rmse) }}</td></tr>{% endfor %}</tbody></table></div>
+<p>These synthetic results demonstrate evaluation mechanics, not market predictive ability.</p></section>
+{% endif %}
 <script>
 const rows={{ result.predictions|tojson }};
 const chart=document.getElementById('chart'), ns='http://www.w3.org/2000/svg';

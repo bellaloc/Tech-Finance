@@ -31,3 +31,13 @@ class WalkForwardTests(unittest.TestCase):
                 walk_forward(rows)
         with self.assertRaises(ValueError):
             walk_forward(self.rows, windows=(1,))
+
+    def test_invalid_window_types_before_sorting(self):
+        for windows in ((3, "5"), (3, 3.0), (True, 3), (3, []), ()):
+            with self.subTest(windows=windows):
+                with self.assertRaises(ValueError):
+                    walk_forward(self.rows, windows=windows)
+
+    def test_duplicate_windows_are_normalized(self):
+        self.assertEqual(walk_forward(self.rows, windows=(5, 3, 5)),
+                         walk_forward(self.rows, windows=(3, 5)))

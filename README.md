@@ -49,6 +49,8 @@ For licensed historical data, substitute your local normalized CSV and actual me
 
 GitHub Actions [run 46259917016](https://github.com/bellaloc/Tech-Finance/actions/runs/46259917016) succeeded for commit `861c93157bfc74c68d7e4da58654192d3d69287e`. This is CI evidence for that revision, not evidence of historical predictive accuracy, security clearance or a deployed dashboard.
 
+GitHub Actions [run 46386844529](https://github.com/bellaloc/Tech-Finance/actions/runs/46386844529) also succeeded for commit `0166b5c8566b3e9bf9b719c498e906f678c0d31d`, including the JSON report regression tests. No deployment status was returned for that revision.
+
 ## Deployment and limitations
 
 Use requirements-web.txt for the dashboard, not the legacy requirements.txt. A production WSGI host must import app:app, use Python 3.12, and install a supported WSGI server; Flask's development server is local only. Production deployment requires passing build, tests, security review and readiness checks; none has been verified. Preview hosting, browser interaction verification, dependency locking/security audit, historical data provenance and historical regression results remain outstanding. Legacy scripts and dependencies are not validated and are not imported by the dashboard. The original README mentioned MIT but no LICENSE file was found; confirm intended license before redistribution.

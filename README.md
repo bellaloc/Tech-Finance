@@ -35,6 +35,10 @@ python -c "from evaluation.backtest import load_prices; from evaluation.walk_for
 
 The dashboard also displays this independent benchmark using the bundled synthetic observations, including split counts, validation-selected window and final-test MAE/RMSE. The moving-average selector does not change the independent benchmark. Synthetic tests verify mechanics, not market predictive ability. Do not tune against the final test or interpret price error as trading profitability.
 
+## Verification evidence
+
+GitHub Actions [run 46259917016](https://github.com/bellaloc/Tech-Finance/actions/runs/46259917016) succeeded for commit `861c93157bfc74c68d7e4da58654192d3d69287e`. This is CI evidence for that revision, not evidence of historical predictive accuracy, security clearance or a deployed dashboard.
+
 ## Deployment and limitations
 
 Use requirements-web.txt for the dashboard, not the legacy requirements.txt. A production WSGI host must import app:app, use Python 3.12, and install a supported WSGI server; Flask's development server is local only. Production deployment requires passing build, tests, security review and readiness checks; none has been verified. Preview hosting, browser interaction verification, dependency locking/security audit, historical data provenance and historical regression results remain outstanding. Legacy scripts and dependencies are not validated and are not imported by the dashboard. The original README mentioned MIT but no LICENSE file was found; confirm intended license before redistribution.

@@ -35,6 +35,16 @@ python -c "from evaluation.backtest import load_prices; from evaluation.walk_for
 
 The dashboard also displays this independent benchmark using the bundled synthetic observations, including split counts, validation-selected window and final-test MAE/RMSE. The moving-average selector does not change the independent benchmark. Synthetic tests verify mechanics, not market predictive ability. Do not tune against the final test or interpret price error as trading profitability.
 
+## Reproducible JSON report
+
+Run the following from the repository root to reproduce a **synthetic** benchmark with input checksum, declared provenance, date range, split counts, predictions and metrics:
+
+```sh
+python -m evaluation.report data/demo_prices.csv --source "bundled synthetic fixture" --symbol DEMO --currency synthetic --retrieved not-applicable --adjustment none --frequency daily --synthetic
+```
+
+For licensed historical data, substitute your local normalized CSV and actual metadata, omit the synthetic flag, and redirect stdout to a local JSON file if needed. The report records user-declared provenance, not independently authenticated market data. Keep restricted data and reports local.
+
 ## Verification evidence
 
 GitHub Actions [run 46259917016](https://github.com/bellaloc/Tech-Finance/actions/runs/46259917016) succeeded for commit `861c93157bfc74c68d7e4da58654192d3d69287e`. This is CI evidence for that revision, not evidence of historical predictive accuracy, security clearance or a deployed dashboard.
